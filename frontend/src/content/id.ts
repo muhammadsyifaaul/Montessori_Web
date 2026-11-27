@@ -171,7 +171,7 @@ export const sections: Sections = {
         title: 'Jadwalkan Kunjungan',
         body: [
           'Kami menyambut setiap keluarga untuk mengenal Mentari Pagi melalui kunjungan pribadi. Anda dapat melihat lingkungan belajar, berbincang mengenai kebutuhan dan tahap perkembangan anak, serta mengenal program kami lebih dekat.',
-          'Hubungi **Miss Ayu** untuk mengatur jadwal kunjungan.',
+          'Hubungi Miss Ayu untuk mengatur jadwal kunjungan.',
         ],
         cta: { label: 'Jadwalkan Kunjungan melalui WhatsApp', kind: 'whatsapp' },
       },
