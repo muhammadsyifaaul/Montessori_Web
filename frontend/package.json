@@ -1,0 +1,48 @@
+{
+  "name": "mentari-pagi-montessori",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --build && vite-ssg build",
+    "build:spa": "vue-tsc --build && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --max-warnings 0",
+    "type-check": "vue-tsc --build --force",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@unhead/vue": "^3.5.3",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.21",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vitest/coverage-v8": "^3.1.4",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.5.0",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.7.0",
+    "beasties": "^0.3.5",
+    "eslint": "^9.26.0",
+    "eslint-plugin-vue": "^9.33.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.5.3",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.1",
+    "vite": "^6.3.5",
+    "vite-imagetools": "^7.1.1",
+    "vite-ssg": "^28.3.0",
+    "vitest": "^3.1.4",
+    "vue-tsc": "^2.2.10"
+  }
+}

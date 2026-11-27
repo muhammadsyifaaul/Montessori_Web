@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap location — update domain once hosting is confirmed
+# Sitemap: https://mentaripagi.id/sitemap.xml

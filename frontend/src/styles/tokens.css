@@ -1,0 +1,116 @@
+/*
+ * Design tokens — Tailwind CSS 4 @theme
+ * All hex values are placeholders until the client provides the paint code.
+ * Never hardcode these values inside components; always use the CSS variable names.
+ */
+@import 'tailwindcss';
+
+/* ─── Variable font imports ─────────────────────────────────────────────── */
+/* Weight axis only — avoids loading unused optical-size files. */
+@import '@fontsource-variable/source-serif-4/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+
+@theme {
+  /* ── Colors ───────────────────────────────────────────────────────────── */
+  --color-cream-50:  #F5F3EC;   /* Light section bg, header, cards               */
+  --color-cream-100: #EEEAE1;   /* Main page background (client wall-paint)       */
+  --color-cream-200: #E4DFD3;   /* Darker alternate sections, hero text half      */
+  --color-line-300:  #D0C9BA;   /* Hairline borders and dividers                  */
+  --color-wood-400:  #B89A74;   /* Thin-line ornaments, icons                     */
+  --color-sun-500:   #E3A23B;   /* Large numerals, quote bar, small accents        */
+  --color-sun-700:   #7A5010;   /* Eyebrow text, links (AA on cream)               */
+  --color-ink-900:   #2C2520;   /* Body text, headings, footer                     */
+  --color-ink-600:   #5A5048;   /* Secondary text                                  */
+  --color-forest:    #53644F;   /* Primary button fill, secondary border, Admission bg */
+
+  /* ── Fonts ────────────────────────────────────────────────────────────── */
+  --font-serif: 'Source Serif 4 Variable', 'Georgia', serif;
+  --font-sans:  'Inter Variable', 'system-ui', sans-serif;
+
+  /* ── Type scale (fluid with clamp) ───────────────────────────────────── */
+  --text-eyebrow:  0.7rem;
+  --text-body:     0.95rem;
+  --text-btn:      0.72rem;
+  --text-h1: clamp(2.5rem,  5.5vw + 1rem,  4.5rem);
+  --text-h2: clamp(2rem,    3.5vw + 0.5rem, 3.25rem);
+  --text-h3: clamp(1.25rem, 1.5vw + 0.5rem, 1.75rem);
+
+  /* ── Radii ────────────────────────────────────────────────────────────── */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+
+  /* ── Spacing ─────────────────────────────────────────────────────────── */
+  --section-py-min: 4.5rem;    /* 72px  */
+  --section-py-max: 7.5rem;    /* 120px */
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --container-site:   1200px;
+  --container-narrow:  680px;
+
+  /* ── Borders ─────────────────────────────────────────────────────────── */
+  --border-hairline: 1px solid var(--color-line-300);
+}
+
+/* ─── Base styles ───────────────────────────────────────────────────────── */
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+  background-color: var(--color-cream-100);
+  font-size: var(--text-body);
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Utility classes ───────────────────────────────────────────────────── */
+.font-oldstyle {
+  font-family: var(--font-serif);
+  font-variant-numeric: oldstyle-nums;
+}
+
+.text-eyebrow {
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-sun-700);
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.text-h1 { font-size: var(--text-h1); }
+.text-h2 { font-size: var(--text-h2); }
+.text-h3 { font-size: var(--text-h3); }
+
+/* Section rhythm */
+.section-py {
+  padding-top: clamp(var(--section-py-min), 8vw, var(--section-py-max));
+  padding-bottom: clamp(var(--section-py-min), 8vw, var(--section-py-max));
+}
+
+/* Focus ring — applied globally to interactive elements */
+:focus-visible {
+  outline: 2px solid var(--color-sun-700);
+  outline-offset: 3px;
+}
+
+/* Ensure buttons never suppress focus ring (UA reset safety) */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-sun-700);
+  outline-offset: 3px;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
