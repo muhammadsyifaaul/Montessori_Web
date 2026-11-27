@@ -46,3 +46,6 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# ── Internal prompt files (not for the repository) ────────────────────────────
+prompts/
