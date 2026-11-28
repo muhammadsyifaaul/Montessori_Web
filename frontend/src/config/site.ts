@@ -29,9 +29,9 @@ export const settings: SiteSettings = {
   /** Instagram handle shown as label */
   instagram_handle: '',
 
-  email: 'info@mentaripagi.id',   /* TODO: replace with real email */
-  phone: '+62 812-0000-0000',      /* TODO: replace with real phone */
-  address: 'Jl. Kudus No. 1, Kudus, Jawa Tengah 59316',   /* TODO: replace with real address */
+  email: 'mentaripagimontessori@gmail.com',   
+  phone: '+62 878-5124-2214',      
+  address: 'Prambatan Kidul, Kecamatan Kaliwungu, Kabupaten Kudus',   /* TODO: replace with real address */
 
   /** Google Maps embed or directions URL */
   maps_url: '',

@@ -50,6 +50,12 @@ let timer: ReturnType<typeof setInterval> | null = null
 
 const heroImages = computed<SectionImage[]>(() => images)
 
+// A single image with aspect ratio > 2:1 is treated as a wide illustration strip
+// and rendered full-width below the text instead of in the right half panel.
+const isSingleWide = computed(() =>
+  heroImages.value.length === 1 && heroImages.value[0].name.includes('illustration'),
+)
+
 const showCrossfade = computed(() =>
   !isEmpty && heroImages.value.length >= 2 && !reducedMotion.value,
 )
@@ -75,8 +81,57 @@ onUnmounted(stopTimer)
 
 <template>
   <section id="beranda" aria-labelledby="hero-heading">
-    <!-- ── Desktop: two-half layout ───────────────────────────────────── -->
-    <div class="hidden lg:flex min-h-[calc(100svh-var(--header-h,5rem))]">
+    <!-- ── Desktop: stacked layout when a wide illustration is present ─── -->
+    <div
+      v-if="isSingleWide"
+      class="hidden lg:block bg-[var(--color-cream-200)]"
+    >
+      <!-- Text block — full width, centered -->
+      <div class="mx-auto px-12 xl:px-20 pt-16 pb-10" :style="{ maxWidth: 'var(--container-site)' }">
+        <Transition appear name="fade-up">
+          <div class="max-w-[var(--container-narrow)]">
+            <p class="text-eyebrow mb-6">{{ hero.eyebrow }}</p>
+            <h1
+              id="hero-heading"
+              class="text-h1 font-[var(--font-serif)] font-semibold leading-[1.08] text-[var(--color-ink-900)] mb-6"
+            >
+              {{ typedTitle }}
+            </h1>
+            <p class="text-[var(--text-body)] text-[var(--color-ink-600)] leading-[1.85] mb-10 max-w-[36rem]">
+              {{ hero.subtitle }}
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <AppButton v-if="waUrl" :href="waUrl" variant="primary" external>
+                {{ hero.primary_cta_label }}
+              </AppButton>
+              <AppButton v-else variant="primary" disabled>{{ hero.primary_cta_label }}</AppButton>
+              <AppButton href="#our-school" variant="secondary" @click.prevent="scrollToSchool">
+                {{ hero.secondary_cta_label }}
+              </AppButton>
+            </div>
+          </div>
+        </Transition>
+      </div>
+
+      <!-- Full-width illustration strip -->
+      <div class="w-full overflow-hidden hero-right" style="background-color: var(--color-cream-200)">
+        <img
+          :src="heroImages[0].src"
+          :alt="heroImages[0].alt"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="w-full h-auto block"
+          style="max-height: 320px; object-fit: contain; object-position: center bottom;"
+        />
+      </div>
+    </div>
+
+    <!-- ── Desktop: standard two-half layout ──────────────────────────── -->
+    <div
+      v-else
+      class="hidden lg:flex min-h-[calc(100svh-var(--header-h,5rem))]"
+    >
 
       <!-- Left text half -->
       <div
@@ -187,6 +242,7 @@ onUnmounted(stopTimer)
         </template>
       </div>
     </div>
+    <!-- end v-else standard layout -->
 
     <!-- ── Mobile: stacked ─────────────────────────────────────────────── -->
     <div class="lg:hidden bg-[var(--color-cream-200)]">
@@ -224,8 +280,11 @@ onUnmounted(stopTimer)
         </div>
       </div>
 
-      <!-- 4:3 media frame -->
-      <div class="aspect-[4/3] relative overflow-hidden">
+      <!-- Media frame: auto height for wide illustration, 4:3 for other images -->
+      <div
+        :class="isSingleWide ? 'w-full overflow-hidden' : 'aspect-[4/3] relative overflow-hidden'"
+        style="background-color: var(--color-cream-200)"
+      >
         <div
           v-if="isEmpty"
           class="absolute inset-0 bg-[var(--color-cream-100)] flex items-center justify-center p-10"
@@ -249,7 +308,7 @@ onUnmounted(stopTimer)
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="absolute inset-0 w-full h-full object-cover"
+            :class="isSingleWide ? 'w-full h-auto block' : 'absolute inset-0 w-full h-full object-cover'"
           />
         </template>
         <template v-else>
