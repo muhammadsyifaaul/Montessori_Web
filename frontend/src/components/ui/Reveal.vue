@@ -52,7 +52,9 @@ onMounted(() => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           visible.value = true
-          observer?.unobserve(entry.target)
+        } else {
+          // Reset so the animation replays next time it enters the viewport
+          visible.value = false
         }
       })
     },

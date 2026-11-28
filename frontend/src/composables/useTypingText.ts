@@ -68,5 +68,5 @@ export function useTypingText(text: string, options: Options = {}) {
 
   onUnmounted(clear)
 
-  return { displayed, isDone, restart }
+  return { displayed, isDone }
 }
