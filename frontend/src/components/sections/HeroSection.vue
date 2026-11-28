@@ -50,12 +50,6 @@ let timer: ReturnType<typeof setInterval> | null = null
 
 const heroImages = computed<SectionImage[]>(() => images)
 
-// A single image with aspect ratio > 2:1 is treated as a wide illustration strip
-// and rendered full-width below the text instead of in the right half panel.
-const isSingleWide = computed(() =>
-  heroImages.value.length === 1 && heroImages.value[0].name.includes('illustration'),
-)
-
 const showCrossfade = computed(() =>
   !isEmpty && heroImages.value.length >= 2 && !reducedMotion.value,
 )
@@ -81,67 +75,14 @@ onUnmounted(stopTimer)
 
 <template>
   <section id="beranda" aria-labelledby="hero-heading">
-    <!-- ── Desktop: stacked layout when a wide illustration is present ─── -->
-    <div
-      v-if="isSingleWide"
-      class="hidden lg:block bg-[var(--color-cream-200)]"
-    >
-      <!-- Text block — full width, centered -->
-      <div class="mx-auto px-12 xl:px-20 pt-16 pb-10" :style="{ maxWidth: 'var(--container-site)' }">
-        <Transition appear name="fade-up">
-          <div class="max-w-[var(--container-narrow)]">
-            <p class="text-eyebrow mb-6">{{ hero.eyebrow }}</p>
-            <h1
-              id="hero-heading"
-              class="text-h1 font-[var(--font-serif)] font-semibold leading-[1.08] text-[var(--color-ink-900)] mb-6"
-            >
-              {{ typedTitle }}
-            </h1>
-            <p class="text-[var(--text-body)] text-[var(--color-ink-600)] leading-[1.85] mb-10 max-w-[36rem]">
-              {{ hero.subtitle }}
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <AppButton v-if="waUrl" :href="waUrl" variant="primary" external>
-                {{ hero.primary_cta_label }}
-              </AppButton>
-              <AppButton v-else variant="primary" disabled>{{ hero.primary_cta_label }}</AppButton>
-              <AppButton href="#our-school" variant="secondary" @click.prevent="scrollToSchool">
-                {{ hero.secondary_cta_label }}
-              </AppButton>
-            </div>
-          </div>
-        </Transition>
-      </div>
+    <!-- ── Desktop: two-column layout (text 40% left, image 60% right) ── -->
+    <div class="hidden lg:flex min-h-[calc(100svh-var(--header-h,5rem))]">
 
-      <!-- Full-width illustration strip -->
-      <div class="w-full overflow-hidden hero-right" style="background-color: var(--color-cream-200)">
-        <img
-          :src="heroImages[0].src"
-          :alt="heroImages[0].alt"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="w-full h-auto block"
-          style="max-height: 320px; object-fit: contain; object-position: center bottom;"
-        />
-      </div>
-    </div>
-
-    <!-- ── Desktop: standard two-half layout ──────────────────────────── -->
-    <div
-      v-else
-      class="hidden lg:flex min-h-[calc(100svh-var(--header-h,5rem))]"
-    >
-
-      <!-- Left text half -->
+      <!-- Left text column — 40% width -->
       <div
-        class="
-          flex flex-col justify-center
-          w-1/2 px-12 xl:px-20
-          bg-[var(--color-cream-200)]
-        "
+        class="flex flex-col justify-center w-2/5 px-10 xl:px-16 bg-[var(--color-cream-200)] shrink-0"
       >
-        <div class="max-w-[var(--container-narrow)] mx-auto w-full">
+        <div class="max-w-lg w-full">
           <Transition appear name="fade-up">
             <div>
               <p class="text-eyebrow mb-6">{{ hero.eyebrow }}</p>
@@ -153,34 +94,18 @@ onUnmounted(stopTimer)
                 {{ typedTitle }}
               </h1>
 
-              <p class="text-[var(--text-body)] text-[var(--color-ink-600)] leading-[1.85] mb-10 max-w-[36rem]">
+              <p class="text-[var(--text-body)] text-[var(--color-ink-600)] leading-[1.85] mb-10">
                 {{ hero.subtitle }}
               </p>
 
               <div class="flex flex-wrap gap-4">
-                <!-- Primary: WhatsApp (external). Falls back to disabled when no number. -->
-                <AppButton
-                  v-if="waUrl"
-                  :href="waUrl"
-                  variant="primary"
-                  external
-                >
+                <AppButton v-if="waUrl" :href="waUrl" variant="primary" external>
                   {{ hero.primary_cta_label }}
                 </AppButton>
-                <AppButton
-                  v-else
-                  variant="primary"
-                  disabled
-                >
+                <AppButton v-else variant="primary" disabled>
                   {{ hero.primary_cta_label }}
                 </AppButton>
-
-                <!-- Secondary: scroll to #our-school -->
-                <AppButton
-                  href="#our-school"
-                  variant="secondary"
-                  @click.prevent="scrollToSchool"
-                >
+                <AppButton href="#our-school" variant="secondary" @click.prevent="scrollToSchool">
                   {{ hero.secondary_cta_label }}
                 </AppButton>
               </div>
@@ -189,9 +114,9 @@ onUnmounted(stopTimer)
         </div>
       </div>
 
-      <!-- Right media half — slides in from the right on page load -->
+      <!-- Right image column — 60% width, bleeds to edge -->
       <div
-        class="relative w-1/2 overflow-hidden hero-right"
+        class="relative flex-1 overflow-hidden hero-right bg-[var(--color-cream-200)]"
         @mouseenter="isHovered = true"
         @mouseleave="isHovered = false"
       >
@@ -202,7 +127,6 @@ onUnmounted(stopTimer)
         >
           <div class="w-1/2 h-1/2 max-w-xs">
             <svg viewBox="0 0 200 200" fill="none" aria-hidden="true" class="w-full h-full">
-              <!-- 24 spokes -->
               <g stroke="var(--color-wood-400)" stroke-width="1.5" stroke-linecap="round">
                 <line v-for="n in 24" :key="n" x1="100" y1="10" x2="100" y2="30"
                   :transform="`rotate(${(n-1)*15} 100 100)`" />
@@ -214,7 +138,7 @@ onUnmounted(stopTimer)
           </div>
         </div>
 
-        <!-- Single photo — static + subtle Ken Burns -->
+        <!-- Single photo — object-cover centered so key figures stay visible -->
         <template v-else-if="heroImages.length === 1">
           <img
             :src="heroImages[0].src"
@@ -222,7 +146,7 @@ onUnmounted(stopTimer)
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="absolute inset-0 w-full h-full object-cover hero-photo-zoom"
+            class="absolute inset-0 w-full h-full object-cover object-center hero-photo-zoom"
           />
         </template>
 
@@ -235,14 +159,13 @@ onUnmounted(stopTimer)
               :loading="i === 0 ? 'eager' : 'lazy'"
               :fetchpriority="i === 0 ? 'high' : 'auto'"
               decoding="async"
-              class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
+              class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000"
               :class="i === currentIndex ? 'opacity-100' : 'opacity-0'"
             />
           </template>
         </template>
       </div>
     </div>
-    <!-- end v-else standard layout -->
 
     <!-- ── Mobile: stacked ─────────────────────────────────────────────── -->
     <div class="lg:hidden bg-[var(--color-cream-200)]">
@@ -280,11 +203,8 @@ onUnmounted(stopTimer)
         </div>
       </div>
 
-      <!-- Media frame: auto height for wide illustration, 4:3 for other images -->
-      <div
-        :class="isSingleWide ? 'w-full overflow-hidden' : 'aspect-[4/3] relative overflow-hidden'"
-        style="background-color: var(--color-cream-200)"
-      >
+      <!-- 4:3 media frame -->
+      <div class="aspect-[4/3] relative overflow-hidden bg-[var(--color-cream-200)]">
         <div
           v-if="isEmpty"
           class="absolute inset-0 bg-[var(--color-cream-100)] flex items-center justify-center p-10"
@@ -308,7 +228,7 @@ onUnmounted(stopTimer)
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            :class="isSingleWide ? 'w-full h-auto block' : 'absolute inset-0 w-full h-full object-cover'"
+            class="absolute inset-0 w-full h-full object-cover object-center"
           />
         </template>
         <template v-else>
