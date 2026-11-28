@@ -36,7 +36,7 @@ const portrait = computed<ImageData | null>(() =>
     :container="true"
     aria-labelledby="founder-heading"
   >
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 items-start">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 items-center">
 
       <!-- Portrait column — slides in from the left -->
       <Reveal direction="left" :distance="40">

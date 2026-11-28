@@ -26,11 +26,32 @@ const { settings, sections } = useLanding()
 const { images, isEmpty }    = useSectionImages('hero')
 const hero                   = sections.hero
 
-// ── Typing effect on H1 ───────────────────────────────────────────────────
-const { displayed: typedTitle, isDone: titleDone } = useTypingText(hero.title, {
-  speed: 38,
+// ── Typing effect on H1 — restarts whenever the hero section re-enters view ─
+const { displayed: typedTitle, restart: restartTyping } = useTypingText(hero.title, {
+  speed: 22,
   startDelay: 300,
 })
+
+// Re-trigger typing whenever #beranda scrolls back into view (≥50% visible)
+let heroObserver: IntersectionObserver | null = null
+onMounted(() => {
+  const target = document.getElementById('beranda')
+  if (!target || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  let firstEntry = true
+  heroObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          if (firstEntry) { firstEntry = false; return } // skip the initial mount trigger
+          restartTyping()
+        }
+      })
+    },
+    { threshold: 0.5 },
+  )
+  heroObserver.observe(target)
+})
+onUnmounted(() => { heroObserver?.disconnect(); stopTimer() })
 
 // ── WhatsApp CTA ─────────────────────────────────────────────────────────────
 const waUrl = computed(() =>
@@ -70,7 +91,6 @@ onMounted(() => {
   reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   startTimer()
 })
-onUnmounted(stopTimer)
 </script>
 
 <template>
@@ -94,7 +114,6 @@ onUnmounted(stopTimer)
               <h1
                 id="hero-heading"
                 class="text-h1 font-[var(--font-serif)] font-semibold leading-[1.08] text-[var(--color-ink-900)] mb-6"
-                :class="{ 'typing-cursor': !titleDone }"
               >
                 {{ typedTitle }}
               </h1>
