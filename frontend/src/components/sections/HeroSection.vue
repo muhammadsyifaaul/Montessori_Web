@@ -20,10 +20,17 @@ import { useLanding } from '@/composables/useLanding'
 import { useSectionImages } from '@/composables/useSectionImages'
 import { buildWhatsAppUrl } from '@/lib/whatsapp'
 import type { SectionImage } from '@/composables/sectionImageUtils'
+import { useTypingText } from '@/composables/useTypingText'
 
 const { settings, sections } = useLanding()
 const { images, isEmpty }    = useSectionImages('hero')
 const hero                   = sections.hero
+
+// ── Typing effect on H1 ───────────────────────────────────────────────────
+const { displayed: typedTitle, isDone: titleDone } = useTypingText(hero.title, {
+  speed: 38,
+  startDelay: 300,
+})
 
 // ── WhatsApp CTA ─────────────────────────────────────────────────────────────
 const waUrl = computed(() =>
@@ -87,8 +94,9 @@ onUnmounted(stopTimer)
               <h1
                 id="hero-heading"
                 class="text-h1 font-[var(--font-serif)] font-semibold leading-[1.08] text-[var(--color-ink-900)] mb-6"
+                :class="{ 'typing-cursor': !titleDone }"
               >
-                {{ hero.title }}
+                {{ typedTitle }}
               </h1>
 
               <p class="text-[var(--text-body)] text-[var(--color-ink-600)] leading-[1.85] mb-10 max-w-[36rem]">
@@ -127,9 +135,9 @@ onUnmounted(stopTimer)
         </div>
       </div>
 
-      <!-- Right media half — no container, bleed to edge -->
+      <!-- Right media half — slides in from the right on page load -->
       <div
-        class="relative w-1/2 overflow-hidden"
+        class="relative w-1/2 overflow-hidden hero-right"
         @mouseenter="isHovered = true"
         @mouseleave="isHovered = false"
       >
@@ -152,7 +160,7 @@ onUnmounted(stopTimer)
           </div>
         </div>
 
-        <!-- Single photo — static -->
+        <!-- Single photo — static + subtle Ken Burns -->
         <template v-else-if="heroImages.length === 1">
           <img
             :src="heroImages[0].src"
@@ -160,7 +168,7 @@ onUnmounted(stopTimer)
             loading="eager"
             fetchpriority="high"
             decoding="async"
-            class="absolute inset-0 w-full h-full object-cover"
+            class="absolute inset-0 w-full h-full object-cover hero-photo-zoom"
           />
         </template>
 
@@ -272,8 +280,29 @@ onUnmounted(stopTimer)
   opacity: 0;
   transform: translateY(1rem);
 }
+
+/* Right half: slide in from the right on page load */
+.hero-right {
+  animation: hero-panel-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+@keyframes hero-panel-in {
+  from { opacity: 0; transform: translateX(2.5rem); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Photo inside hero: gentle Ken Burns zoom */
+.hero-photo-zoom {
+  animation: ken-burns 12s ease-in-out infinite alternate;
+}
+@keyframes ken-burns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fade-up-enter-active { transition: none; }
   .fade-up-enter-from   { opacity: 1; transform: none; }
+  .hero-right           { animation: none; }
+  .hero-photo-zoom      { animation: none; }
 }
 </style>

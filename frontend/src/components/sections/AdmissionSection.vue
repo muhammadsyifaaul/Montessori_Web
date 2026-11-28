@@ -69,7 +69,7 @@ const waUrl = computed(() =>
           :delay="i * 80"
           class="pt-6 border-t border-[var(--color-cream-50)]/30 pr-0 md:pr-10"
         >
-          <StepNumber :value="step.number" :dark="true" />
+          <StepNumber :value="step.number" :dark="true" class="animate-count-pop" :style="{ animationDelay: `${i * 80}ms` }" />
 
           <h3
             class="font-[var(--font-serif)] font-semibold text-[1.1rem] text-white mt-3 mb-4 leading-snug"

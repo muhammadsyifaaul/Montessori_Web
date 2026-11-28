@@ -114,3 +114,78 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ─── Custom keyframes ──────────────────────────────────────────────────── */
+
+/* Segment bar: each segment grows from 0 width to its natural width */
+@keyframes bar-grow {
+  from { transform: scaleX(0); transform-origin: left; }
+  to   { transform: scaleX(1); transform-origin: left; }
+}
+.animate-bar-grow {
+  animation: bar-grow 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Typing cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.typing-cursor::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--color-sun-500);
+  animation: cursor-blink 0.9s step-start infinite;
+}
+
+/* Hero tagline strip: slide up from below */
+@keyframes strip-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-strip-rise {
+  animation: strip-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.3s;
+}
+
+/* Number counter spin-in for Admission step numbers */
+@keyframes count-pop {
+  from { opacity: 0; transform: translateY(16px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+.animate-count-pop {
+  animation: count-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Photo scale-in: start slightly zoomed, settle to natural size */
+@keyframes photo-reveal {
+  from { opacity: 0; transform: scale(1.04); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-photo-reveal {
+  animation: photo-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Timeline row: wipe in from left */
+@keyframes row-wipe {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0% 0 0); }
+}
+.animate-row-wipe {
+  animation: row-wipe 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bar-grow,
+  .animate-strip-rise,
+  .animate-count-pop,
+  .animate-photo-reveal,
+  .animate-row-wipe,
+  .typing-cursor::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}

@@ -83,8 +83,8 @@ const photo = computed<ImageData | null>(() =>
         </div>
       </div>
 
-      <!-- Right: leaf ornament or photo — appears below on mobile -->
-      <Reveal :delay="120">
+      <!-- Right: leaf ornament or photo — slides in from the right on desktop -->
+      <Reveal direction="right" :delay="80" :distance="40">
         <div class="w-full order-first lg:order-none">
           <MediaFrame
             :image="photo"

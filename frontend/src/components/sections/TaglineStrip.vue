@@ -15,11 +15,12 @@ const tagline = sections.our_school.tagline
 
 <template>
   <div
-    class="bg-[var(--color-forest)] py-5 px-4"
+    class="bg-[var(--color-forest)] py-5 px-4 overflow-hidden"
     aria-hidden="true"
   >
     <p
       class="
+        animate-strip-rise
         text-center
         font-[var(--font-serif)] italic
         text-[var(--color-cream-50)]

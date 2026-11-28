@@ -33,9 +33,9 @@ function pad(n: number): string {
   >
     <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
 
-      <!-- Left: Visi -->
+      <!-- Left: Visi — slides in from the left -->
       <div>
-        <Reveal>
+        <Reveal direction="left" :distance="32">
           <p class="text-eyebrow mb-6">{{ vm.eyebrow }}</p>
           <!-- Section heading (h2) — labeled region anchor; visually sized as h2 -->
           <h2
@@ -52,9 +52,9 @@ function pad(n: number): string {
         </Reveal>
       </div>
 
-      <!-- Right: Misi -->
+      <!-- Right: Misi — slides in from the right -->
       <div>
-        <Reveal :delay="80">
+        <Reveal direction="right" :delay="80" :distance="32">
           <!-- h3 subordinate to the section h2 -->
           <h3
             class="font-[var(--font-serif)] font-semibold text-h3 text-[var(--color-ink-900)] mb-2"

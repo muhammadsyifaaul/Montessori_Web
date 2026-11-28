@@ -38,8 +38,8 @@ const portrait = computed<ImageData | null>(() =>
   >
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 items-start">
 
-      <!-- Portrait column -->
-      <Reveal>
+      <!-- Portrait column — slides in from the left -->
+      <Reveal direction="left" :distance="40">
         <div class="w-full max-w-[22rem] mx-auto lg:mx-0 lg:max-w-none">
           <MediaFrame
             :image="portrait"
@@ -51,9 +51,9 @@ const portrait = computed<ImageData | null>(() =>
         </div>
       </Reveal>
 
-      <!-- Text column -->
+      <!-- Text column — slides in from the right -->
       <div>
-        <Reveal :delay="80">
+        <Reveal direction="right" :delay="80" :distance="32">
           <div class="mb-8">
             <p class="text-eyebrow mb-3">{{ f.eyebrow }}</p>
             <h2

@@ -112,6 +112,8 @@ const photoSetsComputed = computed(() =>
         v-for="(item, i) in photoSetsComputed"
         :key="item.slug"
         :delay="i * 80"
+        :direction="i === 0 ? 'left' : i === 2 ? 'right' : 'up'"
+        :distance="28"
       >
         <Card tone="cream-50" class="overflow-hidden h-full flex flex-col">
           <!-- Media frame -->

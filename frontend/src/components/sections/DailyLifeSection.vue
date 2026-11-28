@@ -63,18 +63,18 @@ const photoGridClass = computed(() => {
       </Reveal>
     </div>
 
-    <!-- ── 2. Segment bar (decorative, aria-hidden) ───────────────────── -->
+    <!-- ── 2. Segment bar — each segment grows from width 0 ─────────────── -->
     <Reveal :delay="60">
       <div
         aria-hidden="true"
         class="flex h-1.5 w-full max-w-[var(--container-narrow)] mx-auto rounded-none overflow-hidden gap-px mb-8"
       >
         <div
-          v-for="seg in segments"
+          v-for="(seg, si) in segments"
           :key="seg.activity"
-          :style="{ width: `${seg.pct}%` }"
+          :style="{ width: `${seg.pct}%`, animationDelay: `${200 + si * 120}ms` }"
           :class="[
-            'h-full flex-shrink-0',
+            'h-full flex-shrink-0 animate-bar-grow',
             seg.accent
               ? 'bg-[var(--color-sun-500)]'
               : 'bg-[var(--color-line-300)]',
@@ -83,15 +83,19 @@ const photoGridClass = computed(() => {
       </div>
     </Reveal>
 
-    <!-- ── 3. Timeline ────────────────────────────────────────────────── -->
-    <Reveal :delay="80">
-      <ol
-        class="list-none m-0 p-0 w-full max-w-[var(--container-narrow)] mx-auto"
-        aria-label="Jadwal kegiatan harian"
+    <!-- ── 3. Timeline — each row wipes in from the left ─────────────────── -->
+    <ol
+      class="list-none m-0 p-0 w-full max-w-[var(--container-narrow)] mx-auto"
+      aria-label="Jadwal kegiatan harian"
+    >
+      <Reveal
+        v-for="(row, i) in dl.schedule"
+        :key="i"
+        :delay="80 + i * 100"
+        direction="left"
+        :distance="20"
       >
         <li
-          v-for="(row, i) in dl.schedule"
-          :key="i"
           class="flex justify-between gap-6 py-4 border-t border-[var(--color-line-300)] items-baseline"
         >
           <!-- Time — flush left -->
@@ -103,10 +107,10 @@ const photoGridClass = computed(() => {
             {{ row.activity }}
           </span>
         </li>
-        <!-- Bottom hairline -->
-        <li aria-hidden="true" class="border-t border-[var(--color-line-300)]" />
-      </ol>
-    </Reveal>
+      </Reveal>
+      <!-- Bottom hairline -->
+      <li aria-hidden="true" class="border-t border-[var(--color-line-300)]" />
+    </ol>
 
     <!-- ── 4. Note ────────────────────────────────────────────────────── -->
     <Reveal :delay="120">
@@ -120,16 +124,18 @@ const photoGridClass = computed(() => {
     </Reveal>
   </SectionShell>
 
-  <!-- ── 5. Photo row (full-width, no container, cream-200 bg) ─────────── -->
+  <!-- ── 5. Photo row — each photo fades + scales in with stagger ──────── -->
   <div
     v-if="images.length > 0"
-    class="bg-[var(--color-cream-200)]"
+    class="bg-[var(--color-cream-200)] overflow-hidden"
     aria-label="Foto kegiatan sehari-hari"
   >
     <div :class="['gap-1', photoGridClass]">
-      <div
-        v-for="img in images"
+      <Reveal
+        v-for="(img, pi) in images"
         :key="img.name"
+        :delay="pi * 120"
+        :distance="0"
         class="relative overflow-hidden"
         style="aspect-ratio: 4/3"
       >
@@ -138,9 +144,10 @@ const photoGridClass = computed(() => {
           :alt="img.alt"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover"
+          class="absolute inset-0 w-full h-full object-cover animate-photo-reveal"
+          :style="{ animationDelay: `${pi * 120}ms` }"
         />
-      </div>
+      </Reveal>
     </div>
   </div>
 
