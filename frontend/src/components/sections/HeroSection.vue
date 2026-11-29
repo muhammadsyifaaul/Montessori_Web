@@ -78,9 +78,9 @@ onUnmounted(stopTimer)
     <!-- ── Desktop: two-column layout (text 40% left, image 60% right) ── -->
     <div class="hidden lg:flex min-h-[calc(100svh-var(--header-h,5rem))]">
 
-      <!-- Left text column — 40% width -->
+      <!-- Left text column — 50% width -->
       <div
-        class="flex flex-col justify-center w-2/5 px-10 xl:px-16 bg-[var(--color-cream-200)] shrink-0"
+        class="flex flex-col justify-center w-1/2 px-10 xl:px-16 bg-[var(--color-cream-200)] shrink-0"
       >
         <div class="max-w-lg w-full">
           <Transition appear name="fade-up">
@@ -268,13 +268,13 @@ onUnmounted(stopTimer)
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* Photo inside hero: gentle Ken Burns zoom */
+/* Photo inside hero: Ken Burns zoom — faster cycle */
 .hero-photo-zoom {
-  animation: ken-burns 12s ease-in-out infinite alternate;
+  animation: ken-burns 6s ease-in-out infinite alternate;
 }
 @keyframes ken-burns {
   from { transform: scale(1); }
-  to   { transform: scale(1.06); }
+  to   { transform: scale(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
