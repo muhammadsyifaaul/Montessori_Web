@@ -80,9 +80,9 @@ onUnmounted(stopTimer)
 
       <!-- Left text column — 50% width -->
       <div
-        class="flex flex-col justify-center w-1/2 px-10 xl:px-16 bg-[var(--color-cream-200)] shrink-0"
+        class="flex flex-col justify-center w-1/2 px-12 xl:px-20 bg-[var(--color-cream-200)] shrink-0"
       >
-        <div class="max-w-lg w-full">
+        <div class="max-w-[var(--container-narrow)] mx-auto w-full">
           <Transition appear name="fade-up">
             <div>
               <p class="text-eyebrow mb-6">{{ hero.eyebrow }}</p>
