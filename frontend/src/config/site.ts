@@ -15,7 +15,7 @@ export const settings: SiteSettings = {
   tagline: 'Sebuah awal yang indah untuk perjalanan tumbuh anak.',
 
   /** WhatsApp number — international digits only, no +, e.g. "6281234567890" */
-  wa_number: '6281234567890',   /* TODO: replace with real number from client */
+  wa_number: '6287851242214',
 
   /** Pre-filled WhatsApp opening message */
   wa_message: 'Halo Miss Ayu, saya ingin menjadwalkan kunjungan ke Mentari Pagi Montessori Studio.',
