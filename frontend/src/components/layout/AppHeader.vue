@@ -35,8 +35,11 @@ const SECTION_IDS = [
 
 // ── Logo ─────────────────────────────────────────────────────────────────────
 const logoSrc = computed(() => {
+  // Prefer SVG over PNG for crispness at all sizes
+  const svgEntry = Object.entries(brandAssets).find(([path]) => /logo\.svg$/.test(path))
+  if (svgEntry) return svgEntry[1]
   const entry = Object.entries(brandAssets).find(([path]) =>
-    /logo\.(png|svg|jpg|webp)$/.test(path),
+    /logo\.(png|jpg|webp)$/.test(path),
   )
   return entry ? entry[1] : null
 })
@@ -116,7 +119,7 @@ onUnmounted(() => {
           v-if="logoSrc"
           :src="logoSrc"
           alt="Logo Mentari Pagi Montessori Studio"
-          class="h-9 w-auto"
+          class="h-11 w-auto"
           loading="eager"
           fetchpriority="high"
         />
