@@ -66,7 +66,7 @@ describe('AppButton', () => {
 
   // ── Variants ───────────────────────────────────────────────────────────────
   it.each([
-    ['primary', 'bg-[var(--color-ink-900)]'],
+    ['primary', 'bg-[var(--color-forest)]'],
     ['secondary', 'bg-transparent'],
     ['on-dark-primary', 'bg-[var(--color-cream-50)]'],
     ['on-dark-secondary', 'bg-transparent'],

@@ -47,6 +47,10 @@ describe('structure counts', () => {
     expect(sections.vision_mission.missions).toHaveLength(5)
   })
 
+  it('has exactly 5 faq items', () => {
+    expect(sections.faq.items).toHaveLength(5)
+  })
+
   it('has exactly 3 community activities', () => {
     expect(sections.community.activities).toHaveLength(3)
   })

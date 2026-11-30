@@ -26,8 +26,8 @@ export const sections: Sections = {
     title: 'Selamat Datang di Mentari Pagi Montessori Studio',
     tagline: 'Sebuah awal yang indah untuk perjalanan tumbuh anak.',
     paragraphs: [
-      'Mentari Pagi Montessori Studio adalah lingkungan belajar Montessori bagi anak usia 1,5–3 tahun yang berlokasi di Kudus, Jawa Tengah. Melalui Montessori Toddler Program dengan pendekatan _mixed-age classroom_, menghadirkan ruang yang hangat dan dipersiapkan dengan penuh perhatian, tempat anak belajar melalui pengalaman nyata, bergerak dengan bebas, dan tumbuh dalam kemandirian.',
-      'Setiap anak memiliki potensi yang istimewa dan waktu tumbuhnya masing-masing. Seperti mentari yang perlahan terbit di pagi hari, anak membutuhkan kesempatan, lingkungan yang tepat, dan pendampingan yang penuh kesabaran untuk menemukan cahaya dalam dirinya.',
+      'Mentari Pagi Montessori Studio adalah lingkungan belajar Montessori bagi anak usia 1,5–3 tahun yang berlokasi di Kudus, Jawa Tengah. Melalui Montessori Toddler Program dengan pendekatan _mixed-age classroom_, kami menghadirkan ruang yang hangat, dipersiapkan dengan penuh perhatian dan penghormatan.',
+      'Anak belajar melalui pengalaman nyata, memperoleh kesempatan untuk memilih aktivitas dan bergerak bebas dalam batas-batas yang jelas, serta membangun kemandirian.',
     ],
     quote:
       'Terinspirasi dari pemikiran Dr. Maria Montessori, _Education as an Aid to Life_ — pendidikan sebagai bantuan bagi kehidupan',
@@ -63,6 +63,8 @@ export const sections: Sections = {
       'Menumbuhkan kemandirian dan disiplin diri melalui aktivitas nyata, kesempatan untuk memilih, serta pengalaman merawat diri dan lingkungan.',
       'Membangun kemitraan dengan orang tua melalui komunikasi dan kolaborasi yang berkesinambungan dalam mendukung tumbuh kembang anak.',
     ],
+    mission_note:
+      'Dalam keseharian, misi ini diwujudkan melalui kesempatan anak melakukan aktivitas seperti mengoordinasikan tubuh melalui Practical Life, komunikasi dan mendengarkan dalam interaksi sehari-hari, memilih aktivitas, serta merawat diri dan lingkungan. Kemitraan dengan keluarga dibangun melalui komunikasi berkala dan berbagi hasil observasi mengenai proses perkembangan anak.',
   },
 
   // ── Curriculum ──────────────────────────────────────────────────────────
@@ -200,5 +202,38 @@ export const sections: Sections = {
     eyebrow: 'Kontak',
     title: 'Kunjungi Mentari Pagi',
     body: 'Hubungi Miss Ayu untuk mengatur jadwal kunjungan.',
+  },
+
+  // ── FAQ ─────────────────────────────────────────────────────────────────
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Pertanyaan yang Sering Ditanyakan',
+    items: [
+      {
+        question: 'Anak usia berapa yang dapat mengikuti program Mentari Pagi Montessori Studio?',
+        answer:
+          'Mentari Pagi Montessori Studio menyediakan Montessori Toddler Program untuk anak usia 1,5–3 tahun dengan pendekatan mixed-age classroom.',
+      },
+      {
+        question: 'Bagaimana jadwal kegiatan di Mentari Pagi?',
+        answer:
+          'Kegiatan berlangsung pada hari dan sesi yang telah ditentukan sesuai program. Orang tua dapat menghubungi tim Mentari Pagi untuk mendapatkan informasi jadwal yang tersedia.',
+      },
+      {
+        question: 'Bagaimana proses adaptasi anak di awal program?',
+        answer:
+          'Setiap anak memiliki proses adaptasi yang berbeda. Tim Mentari Pagi berkomunikasi dengan keluarga untuk memahami kebiasaan, kebutuhan, dan kesiapan anak, serta menyepakati langkah adaptasi yang sesuai.',
+      },
+      {
+        question: 'Bagaimana kegiatan belajar di Mentari Pagi Montessori?',
+        answer:
+          'Anak belajar melalui pengalaman nyata, menggunakan Aparatus Montessori, serta melakukan aktivitas sehari-hari yang mendukung kemandirian, konsentrasi, koordinasi, dan eksplorasi lingkungan.',
+      },
+      {
+        question: 'Bagaimana cara mendaftarkan anak di Mentari Pagi?',
+        answer:
+          'Orang tua dapat menghubungi tim Mentari Pagi melalui kontak pendaftaran untuk memperoleh informasi mengenai trial class, ketersediaan program dan proses pendaftaran.',
+      },
+    ],
   },
 }

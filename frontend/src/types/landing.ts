@@ -53,6 +53,7 @@ export interface VisionMissionSection {
   vision: string
   mission_title: string
   missions: string[]
+  mission_note: string   // practical callout below the missions list
 }
 
 export interface CurriculumArea {
@@ -127,6 +128,17 @@ export interface VisitSection {
   body: string
 }
 
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
+export interface FaqSection {
+  eyebrow: string
+  title: string
+  items: FaqItem[]
+}
+
 // ── Sections map ─────────────────────────────────────────────────────────────
 
 export interface Sections {
@@ -139,6 +151,7 @@ export interface Sections {
   community: CommunitySection
   admission: AdmissionSection
   visit: VisitSection
+  faq: FaqSection
 }
 
 // ── Top-level shape ───────────────────────────────────────────────────────────

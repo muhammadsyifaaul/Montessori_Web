@@ -20,8 +20,8 @@ Field names in each section match the keys of the `sections` object in `frontend
 - **title:** Selamat Datang di Mentari Pagi Montessori Studio
 - **tagline:** Sebuah awal yang indah untuk perjalanan tumbuh anak.
 - **paragraphs:**
-  1. Mentari Pagi Montessori Studio adalah lingkungan belajar Montessori bagi anak usia 1,5–3 tahun yang berlokasi di Kudus, Jawa Tengah. Melalui Montessori Toddler Program dengan pendekatan _mixed-age classroom_, menghadirkan ruang yang hangat dan dipersiapkan dengan penuh perhatian, tempat anak belajar melalui pengalaman nyata, bergerak dengan bebas, dan tumbuh dalam kemandirian.
-  1. Setiap anak memiliki potensi yang istimewa dan waktu tumbuhnya masing-masing. Seperti mentari yang perlahan terbit di pagi hari, anak membutuhkan kesempatan, lingkungan yang tepat, dan pendampingan yang penuh kesabaran untuk menemukan cahaya dalam dirinya.
+  1. Mentari Pagi Montessori Studio adalah lingkungan belajar Montessori bagi anak usia 1,5–3 tahun yang berlokasi di Kudus, Jawa Tengah. Melalui Montessori Toddler Program dengan pendekatan _mixed-age classroom_, kami menghadirkan ruang yang hangat, dipersiapkan dengan penuh perhatian dan penghormatan.
+  1. Anak belajar melalui pengalaman nyata, memperoleh kesempatan untuk memilih aktivitas dan bergerak bebas dalam batas-batas yang jelas, serta membangun kemandirian.
 - **quote:** Terinspirasi dari pemikiran Dr. Maria Montessori, _Education as an Aid to Life_ — pendidikan sebagai bantuan bagi kehidupan
 
 ## founder
@@ -49,6 +49,7 @@ Field names in each section match the keys of the `sections` object in `frontend
   1. Mengembangkan kemampuan komunikasi anak melalui percakapan, interaksi, dan pengalaman berbahasa dalam kehidupan sehari-hari.
   1. Menumbuhkan kemandirian dan disiplin diri melalui aktivitas nyata, kesempatan untuk memilih, serta pengalaman merawat diri dan lingkungan.
   1. Membangun kemitraan dengan orang tua melalui komunikasi dan kolaborasi yang berkesinambungan dalam mendukung tumbuh kembang anak.
+- **mission_note:** Dalam keseharian, misi ini diwujudkan melalui kesempatan anak melakukan aktivitas seperti mengoordinasikan tubuh melalui Practical Life, komunikasi dan mendengarkan dalam interaksi sehari-hari, memilih aktivitas, serta merawat diri dan lingkungan. Kemitraan dengan keluarga dibangun melalui komunikasi berkala dan berbagi hasil observasi mengenai proses perkembangan anak.
 
 ## curriculum
 

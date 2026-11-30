@@ -2,17 +2,18 @@
 /**
  * HomeView — one-page landing.
  *
- * Section order (AGENTS.md):
- *  1. Hero            #beranda      Phase 4
- *  2. Our School      #our-school   Phase 4
- *  3. Founder         #founder      Phase 4
- *  4. Visi Misi       #visi-misi    Phase 4
- *  5. Curriculum      #curriculum   Phase 5
- *  6. Daily Life      #daily-life   Phase 5
- *  7. Community       #community    Phase 6
- *  8. Momen (opt.)    #momen        Phase 6 (hidden when gallery/ < 3 photos)
- *  9. Admission       #admission    Phase 6
- * 10. Kontak          #kontak       Phase 6
+ * Section order:
+ *  1. Hero            #beranda
+ *  2. Our School      #our-school
+ *  3. Founder         #founder
+ *  4. Visi Misi       #visi-misi
+ *  5. Curriculum      #curriculum
+ *  6. Daily Life      #daily-life
+ *  7. Community       #community
+ *  8. Momen (opt.)    #momen
+ *  9. Admission       #admission
+ * 10. FAQ             #faq
+ * 11. Kontak          #kontak
  */
 import HeroSection       from '@/components/sections/HeroSection.vue'
 import TaglineStrip      from '@/components/sections/TaglineStrip.vue'
@@ -24,6 +25,7 @@ import DailyLifeSection  from '@/components/sections/DailyLifeSection.vue'
 import CommunitySection  from '@/components/sections/CommunitySection.vue'
 import MomenSection      from '@/components/sections/MomenSection.vue'
 import AdmissionSection  from '@/components/sections/AdmissionSection.vue'
+import FaqSection        from '@/components/sections/FaqSection.vue'
 import KontakSection     from '@/components/sections/KontakSection.vue'
 </script>
 
@@ -38,5 +40,6 @@ import KontakSection     from '@/components/sections/KontakSection.vue'
   <CommunitySection />
   <MomenSection />
   <AdmissionSection />
+  <FaqSection />
   <KontakSection />
 </template>
