@@ -49,3 +49,10 @@ Thumbs.db
 
 # ── Internal prompt files (not for the repository) ────────────────────────────
 prompts/
+
+# ── Internal agent/AI context files ───────────────────────────────────────────
+AGENTS.md
+CLAUDE.md
+
+# ── Internal documentation (design specs, content source, reference) ──────────
+docs/
