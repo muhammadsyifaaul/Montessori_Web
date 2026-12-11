@@ -20,8 +20,8 @@ export const settings: SiteSettings = {
   /** Pre-filled WhatsApp opening message */
   wa_message: 'Halo Miss Ayu, saya ingin menjadwalkan kunjungan ke Mentari Pagi Montessori Studio.',
 
-  /** Google Form or Tally URL for registration */
-  registration_form_url: 'https://forms.google.com/placeholder',   /* TODO: replace with real form URL */
+  /** Google Form or Tally URL for registration — leave empty until client provides the real link */
+  registration_form_url: '',
 
   /** Full Instagram profile URL */
   instagram_url: '',
@@ -29,9 +29,9 @@ export const settings: SiteSettings = {
   /** Instagram handle shown as label */
   instagram_handle: '',
 
-  email: 'mentaripagimontessori@gmail.com',   
-  phone: '+62 878-5124-2214',      
-  address: 'Prambatan Kidul, Kecamatan Kaliwungu, Kabupaten Kudus',   /* TODO: replace with real address */
+  email: 'mentaripagimontessori@gmail.com',
+  phone: '+62 878-5124-2214',
+  address: 'Prambatan Kidul, Kecamatan Kaliwungu, Kabupaten Kudus',
 
   /** Google Maps embed or directions URL */
   maps_url: '',
