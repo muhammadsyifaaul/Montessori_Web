@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Sitemap placeholder.
-  Update <loc> values once the domain is confirmed.
-  Add to docs/TODO-CLIENT.md: confirm domain so sitemap and canonical tags can be finalised.
--->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mentaripagi.id/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <loc>https://montessoripreschool.my.id/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

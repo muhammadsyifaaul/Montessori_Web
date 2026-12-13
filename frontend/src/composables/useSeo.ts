@@ -34,11 +34,7 @@ export function useSeo() {
   useHead({
     htmlAttrs: { lang: 'id' },
     link: [
-      // Canonical — only meaningful once the domain is known; placeholder kept
-      // so it renders correctly when the domain is added to site.ts later.
-      ...(settings.seo_title
-        ? []  // skip canonical when no domain known yet
-        : []),
+      { rel: 'canonical', href: 'https://montessoripreschool.my.id/' },
     ],
     script: [
       {
@@ -54,6 +50,7 @@ export function useSeo() {
     description: () => description.value,
     // Open Graph
     ogType: 'website',
+    ogUrl: 'https://montessoripreschool.my.id/',
     ogTitle: () => title.value,
     ogDescription: () => description.value,
     ogLocale: 'id_ID',

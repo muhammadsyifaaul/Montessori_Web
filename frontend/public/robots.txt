@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap location — update domain once hosting is confirmed
-# Sitemap: https://mentaripagi.id/sitemap.xml
+Sitemap: https://montessoripreschool.my.id/sitemap.xml
