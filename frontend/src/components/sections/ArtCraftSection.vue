@@ -3,8 +3,9 @@
  * ArtCraftSection — #art-craft
  *
  * Standalone section after Curriculum.
- * Layout: single column text on cream-200, no photo frame.
+ * Layout: single column text on cream-50, no photo frame.
  * Three paragraphs from the client's document transcription.
+ * "Art & Craft" in paragraph 2 is rendered in italics.
  */
 import Reveal from '@/components/ui/Reveal.vue'
 import SectionShell from '@/components/ui/SectionShell.vue'
@@ -12,6 +13,11 @@ import { useLanding } from '@/composables/useLanding'
 
 const { sections } = useLanding()
 const ac = sections.art_craft
+
+/** Wraps "Art & Craft" in <em> tags for italic styling */
+function formatParagraph(text: string): string {
+  return text.replace(/Art & Craft/g, '<em>Art & Craft</em>')
+}
 </script>
 
 <template>
@@ -37,9 +43,10 @@ const ac = sections.art_craft
           :key="i"
           :delay="80 + i * 60"
         >
-          <p class="text-[var(--text-body)] text-[var(--color-ink-600)] leading-[1.85]">
-            {{ p }}
-          </p>
+          <p
+            class="text-[var(--text-body)] text-[var(--color-ink-600)] leading-[1.85]"
+            v-html="formatParagraph(p)"
+          />
         </Reveal>
       </div>
     </div>

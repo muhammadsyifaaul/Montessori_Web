@@ -112,7 +112,7 @@ export const sections: Sections = {
     title: 'Seni dan Kerajinan',
     paragraphs: [
       'Kegiatan seni dan kerajinan memberikan kesempatan kepada anak untuk mengeksplorasi berbagai media dan bahan melalui pengalaman langsung. Pada usia 1,5–3 tahun, anak sedang mengembangkan koordinasi gerak, kemampuan menggunakan tangan, serta ketertarikan terhadap karakteristik berbagai benda. Kegiatan seni dapat menjadi sarana bagi anak untuk mencoba, mengamati, dan mengekspresikan pengalaman melalui berbagai bentuk karya (Edwards, Gandini, & Forman, 2012).',
-      'Dalam kegiatan _Art & Craft_, perhatian utama tidak hanya terletak pada hasil karya yang dihasilkan, tetapi juga pada proses eksplorasi anak. Anak diberikan kesempatan untuk mengenal karakteristik bahan, mencoba berbagai gerakan, memilih media, dan menggunakan alat sesuai kemampuan serta kesiapan perkembangannya.',
+      'Dalam kegiatan Art & Craft, perhatian utama tidak hanya terletak pada hasil karya yang dihasilkan, tetapi juga pada proses eksplorasi anak. Anak diberikan kesempatan untuk mengenal karakteristik bahan, mencoba berbagai gerakan, memilih media, dan menggunakan alat sesuai kemampuan serta kesiapan perkembangannya.',
       'Aktivitas seni untuk toddler sebaiknya tidak terlalu berorientasi pada hasil akhir yang seragam. Anak tidak harus menghasilkan karya yang sama dengan contoh guru. Sebaliknya, guru memberikan ruang agar anak dapat bereksplorasi sesuai minat dan kemampuannya.',
     ],
   },
