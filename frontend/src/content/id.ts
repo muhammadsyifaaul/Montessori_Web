@@ -23,10 +23,10 @@ export const sections: Sections = {
   // ── Our School ──────────────────────────────────────────────────────────
   our_school: {
     eyebrow: 'Our School',
-    title: 'Selamat Datang di Mentari Pagi Montessori Studio',
+    title: 'Selamat Datang di Mentari Pagi Montessori Preschool',
     tagline: 'Sebuah awal yang indah untuk perjalanan tumbuh anak.',
     paragraphs: [
-      'Mentari Pagi Montessori Studio adalah lingkungan belajar Montessori bagi anak usia 1,5–3 tahun yang berlokasi di Kudus, Jawa Tengah. Melalui Montessori Toddler Program dengan pendekatan _mixed-age classroom_, kami menghadirkan ruang yang hangat, dipersiapkan dengan penuh perhatian dan penghormatan.',
+      'Mentari Pagi Montessori Preschool adalah lingkungan belajar Montessori bagi anak usia 1,5–3 tahun yang berlokasi di Kudus, Jawa Tengah. Melalui Montessori Toddler Program dengan pendekatan _mixed-age classroom_, kami menghadirkan ruang yang hangat, dipersiapkan dengan penuh perhatian dan penghormatan.',
       'Anak belajar melalui pengalaman nyata, memperoleh kesempatan untuk memilih aktivitas dan bergerak bebas dalam batas-batas yang jelas, serta membangun kemandirian.',
     ],
     quote:
@@ -43,7 +43,7 @@ export const sections: Sections = {
       'Beliau menempuh pendidikan sarjana dan magister di Universitas Aisyiyah Yogyakarta, pendidikan profesi di Semarang, serta Diploma Montessori di Montessori Haus Asia.',
       'Ketertarikan pada Montessori berawal dari pemahaman bahwa anak tidak hanya membutuhkan stimulasi untuk belajar, tetapi juga lingkungan yang terstruktur, pendampingan yang tepat, dan orang tua yang merasa didukung dalam proses pengasuhan.',
       'Ketika mengenal pendekatan Montessori, beliau menemukan banyak hal yang terasa saling melengkapi. Montessori menghormati keunikan setiap anak, memberikan ruang bagi kemandirian yang tumbuh secara bertahap, dan membantu orang tua memahami bahwa di balik setiap perilaku anak, selalu ada kebutuhan dan proses perkembangan yang sedang berlangsung.',
-      'Melalui Mentari Pagi Montessori Studio, beliau ingin menghadirkan lingkungan belajar yang tidak hanya mendampingi anak bertumbuh, tetapi juga menjadi ruang bagi orang tua untuk belajar, memahami, dan menjalani perjalanan pengasuhan dengan lebih bermakna.',
+      'Melalui Mentari Pagi Montessori Preschool, beliau ingin menghadirkan lingkungan belajar yang tidak hanya mendampingi anak bertumbuh, tetapi juga menjadi ruang bagi orang tua untuk belajar, memahami, dan menjalani perjalanan pengasuhan dengan lebih bermakna.',
     ],
     quote:
       '\u201CAnak tidak selalu membutuhkan kita untuk melakukan lebih banyak hal bagi mereka. Terkadang, mereka hanya membutuhkan lingkungan yang tepat dan seseorang yang percaya pada kemampuannya untuk tumbuh.\u201D',
@@ -158,7 +158,7 @@ export const sections: Sections = {
       },
     ],
     closing:
-      'Mentari Pagi Montessori Studio, percaya bahwa pendidikan anak merupakan perjalanan yang dibangun bersama antara sekolah dan keluarga. Orang tua adalah pendidik pertama dan bagian penting dalam proses tumbuh kembang anak. Oleh karena itu, kami memandang orang tua bukan hanya sebagai pihak yang mempercayakan pendidikan anak kepada sekolah, tetapi sebagai mitra yang berjalan bersama dalam mendampingi setiap tahap perkembangannya',
+      'Mentari Pagi Montessori Preschool, percaya bahwa pendidikan anak merupakan perjalanan yang dibangun bersama antara sekolah dan keluarga. Orang tua adalah pendidik pertama dan bagian penting dalam proses tumbuh kembang anak. Oleh karena itu, kami memandang orang tua bukan hanya sebagai pihak yang mempercayakan pendidikan anak kepada sekolah, tetapi sebagai mitra yang berjalan bersama dalam mendampingi setiap tahap perkembangannya',
   },
 
   // ── Admission ───────────────────────────────────────────────────────────
@@ -210,9 +210,9 @@ export const sections: Sections = {
     title: 'Pertanyaan yang Sering Ditanyakan',
     items: [
       {
-        question: 'Anak usia berapa yang dapat mengikuti program Mentari Pagi Montessori Studio?',
+        question: 'Anak usia berapa yang dapat mengikuti program Mentari Pagi Montessori Preschool?',
         answer:
-          'Mentari Pagi Montessori Studio menyediakan Montessori Toddler Program untuk anak usia 1,5–3 tahun dengan pendekatan mixed-age classroom.',
+          'Mentari Pagi Montessori Preschool menyediakan Montessori Toddler Program untuk anak usia 1,5–3 tahun dengan pendekatan mixed-age classroom.',
       },
       {
         question: 'Bagaimana jadwal kegiatan di Mentari Pagi?',

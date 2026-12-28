@@ -9,7 +9,7 @@
 import type { SiteSettings } from '@/types/landing'
 
 export const settings: SiteSettings = {
-  school_name: 'Mentari Pagi Montessori Studio',
+  school_name: 'Mentari Pagi Montessori Preschool',
 
   /** tagline used in SEO and footer */
   tagline: 'Sebuah awal yang indah untuk perjalanan tumbuh anak.',
@@ -18,7 +18,7 @@ export const settings: SiteSettings = {
   wa_number: '6287851242214',
 
   /** Pre-filled WhatsApp opening message */
-  wa_message: 'Halo Miss Ayu, saya ingin menjadwalkan kunjungan ke Mentari Pagi Montessori Studio.',
+  wa_message: 'Halo Miss Ayu, saya ingin menjadwalkan kunjungan ke Mentari Pagi Montessori Preschool.',
 
   /** Google Form or Tally URL for registration — leave empty until client provides the real link */
   registration_form_url: '',
@@ -36,7 +36,7 @@ export const settings: SiteSettings = {
   /** Google Maps embed or directions URL */
   maps_url: '',
 
-  seo_title: 'Mentari Pagi Montessori Studio — Kudus, Jawa Tengah',
+  seo_title: 'Mentari Pagi Montessori Preschool — Kudus, Jawa Tengah',
   seo_description:
     'Lingkungan belajar Montessori bagi anak usia 1,5–3 tahun di Kudus, Jawa Tengah. Toddler Program dengan pendekatan mixed-age classroom.',
 }

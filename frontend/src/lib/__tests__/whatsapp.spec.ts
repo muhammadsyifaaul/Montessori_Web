@@ -33,7 +33,7 @@ describe('buildWhatsAppUrl', () => {
 
   it('works with the default wa_message from site.ts', () => {
     const msg =
-      'Halo Miss Ayu, saya ingin menjadwalkan kunjungan ke Mentari Pagi Montessori Studio.'
+      'Halo Miss Ayu, saya ingin menjadwalkan kunjungan ke Mentari Pagi Montessori Preschool.'
     const url = buildWhatsAppUrl('6281234567890', msg)
     expect(url.startsWith('https://wa.me/6281234567890?text=')).toBe(true)
   })

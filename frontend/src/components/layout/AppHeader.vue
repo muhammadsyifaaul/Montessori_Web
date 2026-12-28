@@ -115,7 +115,7 @@ onUnmounted(() => {
         <img
           v-if="logoSrc"
           :src="logoSrc"
-          alt="Logo Mentari Pagi Montessori Studio"
+          alt="Logo Mentari Pagi Montessori Preschool"
           class="h-9 w-auto"
           loading="eager"
           fetchpriority="high"
@@ -173,7 +173,7 @@ onUnmounted(() => {
       <a
         href="/"
         class="flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-[var(--color-sun-700)]"
-        aria-label="Mentari Pagi Montessori Studio — kembali ke beranda"
+        aria-label="Mentari Pagi Montessori Preschool — kembali ke beranda"
       >
         <img
           v-if="logoSrc"

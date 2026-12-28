@@ -61,7 +61,7 @@ const icons = [
       <div class="mx-auto" :style="{ maxWidth: 'var(--container-site)' }">
         <p class="text-eyebrow mb-2" style="color: var(--color-sun-500)">Dev Only</p>
         <h1 class="font-[var(--font-serif)] text-h2 font-semibold">Design System</h1>
-        <p class="mt-2 text-[var(--color-cream-200)] text-sm">Mentari Pagi Montessori Studio — Phase 2</p>
+        <p class="mt-2 text-[var(--color-cream-200)] text-sm">Mentari Pagi Montessori Preschool — Phase 2</p>
       </div>
     </div>
 

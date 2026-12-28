@@ -21,7 +21,7 @@ test('home page loads without console errors', async ({ page }) => {
 
 test('page title is set', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveTitle(/Mentari Pagi Montessori Studio/)
+  await expect(page).toHaveTitle(/Mentari Pagi Montessori Preschool/)
 })
 
 // ── Prerendered HTML contains section titles ──────────────────────────────
@@ -30,7 +30,7 @@ test('prerendered HTML contains all section headings', async ({ page }) => {
   const html = await response!.text()
 
   expect(html).toContain('Awal yang Hangat, Bekal untuk Kehidupan')
-  expect(html).toContain('Selamat Datang di Mentari Pagi Montessori Studio')
+  expect(html).toContain('Selamat Datang di Mentari Pagi Montessori Preschool')
   expect(html).toContain('Dyah Ayu')
   expect(html).toContain('Hands-on learning builds a thinking mind')
   expect(html).toContain('Montessori Learning')
