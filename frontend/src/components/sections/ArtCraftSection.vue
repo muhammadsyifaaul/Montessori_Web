@@ -17,7 +17,7 @@ const ac = sections.art_craft
 <template>
   <SectionShell
     id="art-craft"
-    tone="cream-200"
+    tone="cream-50"
     aria-labelledby="art-craft-heading"
   >
     <div class="mx-auto" :style="{ maxWidth: 'var(--container-narrow)' }">
