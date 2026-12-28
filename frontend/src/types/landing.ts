@@ -69,6 +69,12 @@ export interface CurriculumSection {
   areas: CurriculumArea[]
 }
 
+export interface ArtCraftSection {
+  eyebrow: string
+  title: string
+  paragraphs: string[]
+}
+
 export interface ScheduleRow {
   time: string
   activity: string
@@ -147,6 +153,7 @@ export interface Sections {
   founder: FounderSection
   vision_mission: VisionMissionSection
   curriculum: CurriculumSection
+  art_craft: ArtCraftSection
   daily_life: DailyLifeSection
   community: CommunitySection
   admission: AdmissionSection
